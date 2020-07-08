@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:social_app_ui/components/custom_button.dart';
 import 'package:social_app_ui/components/custom_text_field.dart';
+import 'package:social_app_ui/screens/auth/login.dart';
 import 'package:social_app_ui/util/const.dart';
+import 'package:social_app_ui/util/router.dart';
 import 'package:social_app_ui/util/validations.dart';
 
 class CheckEmail extends StatefulWidget {
@@ -21,9 +23,10 @@ class _CheckEmailState extends State<CheckEmail> {
     form.save();
     if (!form.validate()) {
       validate = true;
+      setState(() {});
       showInSnackBar('Please fix the errors in red before submitting.');
     }else{
-
+      Router.pushPage(context, Login(email: email,));
     }
   }
 
